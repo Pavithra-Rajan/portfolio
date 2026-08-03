@@ -260,3 +260,339 @@
     font-family: 'Inter', sans-serif;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Scrapbook — a book whose pages actually turn.
+
+   Each image is a photographed two-page spread. A turn folds the right half of
+   the current spread over the spine so it lands as the left half of the next
+   one: `.sb-flap` is that leaf, `.sb-face.front` is the half leaving and
+   `.sb-face.back` (pre-rotated 180deg) is the half arriving. The `.sb-half`
+   layers underneath paint whatever the leaf is lifting off or settling onto.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .sb-wrap {
+    --sb-w: min(920px, calc(100vw - 2rem));
+    --sb-dur: 850ms;
+    --sb-ease: cubic-bezier(0.42, 0.05, 0.25, 1);
+    --sb-fade: 250ms;
+    --sb-fade-delay: 550ms;
+
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 26px;
+    width: var(--sb-w);
+    margin-inline: calc(50% - var(--sb-w) / 2);
+    margin-block: 2.5rem;
+  }
+
+  .sb-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .sb-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .sb-book {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 780px;
+    perspective: 2600px;
+    touch-action: pan-y;
+  }
+
+  /* The soft weight of a closed book sitting on the page. */
+  .sb-book::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 8%;
+    bottom: 1%;
+    border-radius: 18px;
+    background: hsl(var(--ink) / 0.16);
+    filter: blur(28px);
+  }
+
+  .sb-full {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sb-full img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sb-full.sb-cross {
+    animation: sb-page-in 0.3s ease both;
+  }
+
+  .sb-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    overflow: hidden;
+  }
+
+  .sb-half.left {
+    left: 0;
+  }
+
+  .sb-half.right {
+    left: 50%;
+  }
+
+  /* A half is a 50%-wide window onto a double-width image; the right-hand
+     window slides the image left by its own width to show the far half. */
+  .sb-half-img {
+    display: block;
+    width: 200%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sb-half-img.right {
+    margin-left: -100%;
+  }
+
+  /* The half about to be covered hands over just before the leaf lands on it. */
+  .sb-half.sb-out {
+    animation: sb-fade-out var(--sb-fade) ease-out var(--sb-fade-delay) forwards;
+  }
+
+  .sb-flap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    transform-style: preserve-3d;
+    animation: var(--sb-dur) var(--sb-ease) forwards;
+    will-change: transform;
+    z-index: 5;
+  }
+
+  .sb-flap.next {
+    left: 50%;
+    transform-origin: left center;
+    animation-name: sb-fold-next;
+  }
+
+  .sb-flap.prev {
+    left: 0;
+    transform-origin: right center;
+    animation-name: sb-fold-prev;
+  }
+
+  .sb-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .sb-face.back {
+    transform: rotateY(180deg);
+  }
+
+  .sb-preload {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .sb-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    z-index: 60;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sb-zone.sb-prev {
+    left: 0;
+    width: 50%;
+    cursor: w-resize;
+  }
+
+  .sb-zone.sb-next {
+    right: 0;
+    width: 50%;
+    cursor: e-resize;
+  }
+
+  .sb-zone:disabled {
+    cursor: default;
+  }
+
+  .sb-arrow {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: transparent;
+    color: hsl(var(--muted-foreground));
+    cursor: pointer;
+    transition: color 0.2s, transform 0.16s ease-out, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sb-arrow:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .sb-arrow:active {
+    transform: scale(0.9);
+  }
+
+  .sb-arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  .sb-meta {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .sb-captions {
+    display: grid;
+    justify-items: center;
+  }
+
+  .sb-captions > * {
+    grid-area: 1 / 1;
+  }
+
+  .sb-caption {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+    animation: sb-cap-in 0.5s ease both;
+  }
+
+  .sb-caption.cap-out {
+    animation: sb-cap-out 0.35s ease both;
+  }
+
+  .sb-count {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: hsl(var(--ink-faded));
+  }
+
+  /* Riffle: the same machinery run fast, with a horizontal blur standing in
+     for the pages a camera would never catch. */
+  .sb-wrap.sb-riffle {
+    --sb-dur: 220ms;
+    --sb-ease: linear;
+    --sb-fade: 60ms;
+    --sb-fade-delay: 125ms;
+  }
+
+  .sb-wrap.sb-riffle .sb-caption {
+    animation: none;
+  }
+
+  .sb-wrap.sb-riffle .sb-caption.cap-out {
+    display: none;
+  }
+
+  .sb-wrap.sb-blur-1 .sb-full img,
+  .sb-wrap.sb-blur-1 .sb-half-img {
+    filter: url(#sb-mblur-1);
+  }
+
+  .sb-wrap.sb-blur-2 .sb-full img,
+  .sb-wrap.sb-blur-2 .sb-half-img {
+    filter: url(#sb-mblur-2);
+  }
+
+  @keyframes sb-fold-next {
+    to { transform: rotateY(-180deg); }
+  }
+
+  @keyframes sb-fold-prev {
+    to { transform: rotateY(180deg); }
+  }
+
+  @keyframes sb-fade-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes sb-page-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes sb-cap-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes sb-cap-out {
+    to { opacity: 0; }
+  }
+
+  @media (max-width: 767px) {
+    .sb-wrap {
+      --sb-w: calc(100vw - 1rem);
+      gap: 14px;
+      margin-block: 2rem;
+    }
+
+    .sb-book {
+      max-width: none;
+    }
+
+    /* Over a photograph the chevrons need something to sit on. */
+    .sb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 70;
+      padding: 0.5rem 0.35rem;
+      border-radius: 999px;
+      color: hsl(var(--foreground));
+      background: hsl(var(--background) / 0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    .sb-arrow.left { left: 4px; }
+    .sb-arrow.right { right: 4px; }
+    .sb-arrow:disabled { opacity: 0.35; }
+    .sb-arrow:active { transform: translateY(-50%) scale(0.9); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-caption,
+    .sb-caption.cap-out {
+      animation: none;
+    }
+  }
+}
