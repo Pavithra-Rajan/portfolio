@@ -476,11 +476,16 @@ export default function BlogPost() {
                 </li>
               );
             }
-            if (line.trim().match(/^\d+\. /)) {
+            const orderedMatch = line.trim().match(/^(\d+)\. /);
+            if (orderedMatch) {
               const content = line.replace(/^[\s]*\d+\. /, '');
               const parts = content.split(/(\[.*?\]\(.*?\))/g);
+              // The markers are printed rather than left to list-style, since
+              // these items are loose <li>s with no <ol> to count them.
               return (
-                <li key={index} className="ml-4 text-foreground/90 mb-1 list-decimal">
+                <li key={index} className="ml-4 mb-1 flex gap-2 text-foreground/90 list-none">
+                  <span className="shrink-0">{orderedMatch[1]}.</span>
+                  <span>
                   {parts.map((part, i) => {
                     const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
                     if (linkMatch) {
@@ -499,6 +504,7 @@ export default function BlogPost() {
                     }
                     return part;
                   })}
+                  </span>
                 </li>
               );
             }
