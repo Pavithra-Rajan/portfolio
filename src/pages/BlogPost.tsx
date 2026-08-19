@@ -1,6 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { Comments } from "@/components/Comments";
 import beauty from "@/assets/beauty.png";
 import hosting from "@/assets/hosting.jpg";
 import mlhHero from "@/assets/mlh-hero.png";
@@ -600,6 +601,8 @@ export default function BlogPost() {
             // End of transmission
           </p>
         </footer>
+
+        <Comments />
       </article>
     </Layout>
   );

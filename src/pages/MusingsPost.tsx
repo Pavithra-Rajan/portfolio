@@ -1,6 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { Comments } from "@/components/Comments";
 import nitc from "@/assets/college.jpeg";
 import timezone from "@/assets/time-zone.jpg";
 import trash from "@/assets/trash.png";
@@ -473,6 +474,8 @@ export default function MusingPost() {
             // End of transmission
           </p>
         </footer>
+
+        <Comments />
       </article>
     </Layout>
   );
