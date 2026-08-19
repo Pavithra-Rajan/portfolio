@@ -14,6 +14,9 @@ import pizzastack from "@/assets/caching_memories/memory12.jpg";
 import nitc_end from "@/assets/caching_memories/memory2.jpg";
 import handwriting from "@/assets/handwriting.png";
 import detours from "@/assets/detours.png";
+import cover from "@/assets/scrapbook-cover.jpeg";
+import wheel from "@/assets/sticker-wheel.jpeg";
+import { Scrapbook } from "@/components/Scrapbook";
 const imageMap: Record<string, string> = {
   nitc,
   timezone,
@@ -25,7 +28,9 @@ const imageMap: Record<string, string> = {
   csea,
   fossmeet,
   pizzastack,
-  nitc_end
+  nitc_end,
+  cover,
+  wheel
 };
 
 interface MusingPost {
@@ -36,9 +41,45 @@ interface MusingPost {
   tags: string[];
   content: string;
   heroImage?: string;
+  keepColor?: boolean;
 }
 
 const musingPosts: Record<string, MusingPost> = {
+  "6": {
+    id: "6",
+    title: "Finding a way to deal with hoarding",
+    date: "2026-08-19",
+    readTime: "5 min",
+    tags: ["scrapbook", "hoarding", "california", "thoughts"],
+    keepColor: true,
+    content: `
+::scrapbook::
+
+I have always been someone who picks up a small souvenir everywhere I go. Museums, cafes, libraries, and now on trails. Do I ever use them? Not once. However, this is besides me hoarding notebooks which is probably also why I ended up getting a new notebook in the first place. Perhaps I will talk about this in another post.
+
+The problem with a habit like this is that it scales. Last year, when I joined NYU for my Masters, I walked through every campus event I could find and came back each time with stickers and brochures I had absolutely no plan for. The pile eventually got big enough that I bought a plastic garden wheel from Dollar Tree and small clothespegs (or clothespins in America, sorry I still follow British English), just so that I could clip them somewhere. It hangs on my wall now and gets described as a decorative piece, which is generous. I have to say that it does break up an otherwise painfully monotone room. I had actually found a prettier way to store things I was never going to look at again.
+
+![The wheel, doing its best](wheel|small)
+
+So when I found myself in a cute bookstore in [Carmel by the Sea](https://en.wikipedia.org/wiki/Carmel-by-the-Sea,_California) in June, picking up yet another journal I did not need, the idea arrived with a certain inevitability. What if all of this went somewhere on purpose. The internet would file that under junk journalling, and I want to be careful here, because I have real respect for anyone who can make a gum wrapper look intentional. This is genuinely no hate to the wonderful junk journalers out there. I am just not one of them. I love hoarding, but there is a line, and mine sits somewhere just before I start feeling responsible for a wrapper. [Nicole Tremaglio](https://nicstalgia.substack.com/p/how-to-make-a-scrapbook-not-a-junk) wrote about the difference between the two, that scrapbooks were built to commemorate things while junk journals grew up around consumption, and I landed on the scrapbook side almost entirely by temperament.
+
+The journal itself came off a shortlist of two, chosen on the extremely rigorous grounds that it was the prettier one. It has metallic foil on the cover, and it turned out to be The Sea at Satta in Suruga Province by Utagawa Hiroshige, which I found out from Google roughly four seconds after paying for it. Naturally I then read far too much about it. I came across a page that mentioned that the small birds above the waves stand for resilience in Japanese art.
+
+![The Sea at Satta in Suruga Province, Utagawa Hiroshige](cover|small)
+
+Clearly, I did not notice this earlier and this is just hindsight bias and me reaching around for meaning after the fact. Perhaps I wanted it to be a reflection of the past 3 years of my life with constant moving across states, countries and even continents. Or, as I can already hear several of my friends saying, it is not that deep bro.
+
+Filling it turned out to be the easy part, because I had been collecting for it since the flight in without knowing. A boarding pass, a few cafe flyers and a magazine I took off the train were already in my bag, so the first page more or less made itself, and bless Walgreens for periodically deciding that matte prints should be free. Everything after that arrived without any planning at all. A fortune slip from an arcade machine that was transparently a scam and that I kept anyway. A ticket for the Matisse show at SFMOMA. A trail map from Bear Creek Redwoods that came with instructions on what to do if I met a mountain lion, which involve facing it, shouting, and making myself large, and which I am pleased to report remain untested.
+
+The style sorted itself out within about two spreads. Themes ended up beating chronology, so there is a food page, a coffee and matcha page and a page that is only public transit, and not one of them respects the calendar. The food list is numbered and has now crossed fifty. Everything goes down in a black Paper Mate 0.7mm flair felt pen with the date in the corner, and any gap left on a page gets a drawing, because I cannot leave one alone and would rather produce a slightly wonky cable car than sit with the empty space. All of this goes against the freeform spirit of the thing, since I wanted structure and I wanted it to look neat, and I have made my peace with that.
+
+The actual reason I started is less charming than the finished object makes it look. I am always caught out when someone asks what I did somewhere, or what they should see when they go. I go completely blank, or I say that it was nice, which helps nobody and makes it sound like I spent four months indoors. Anything I did write down before this ended up stranded in my Notes app, somewhere between grocery lists and poems I wrote at two in the morning, which is not a system so much as a landfill with good intentions. [Daniela](https://journalingdan.substack.com/p/why-is-everyone-junk-journaling) makes the point better than I will, that a week of holiday produces a few hundred photos nobody ever opens again. A ticket is much worse than a photograph or a picture from the museum at showing you what a place looked like, and much better at proving you were there, on a Friday, at 12:30PM, for $33 with the student discount.
+
+If there is a lesson in any of it, and I am reluctant to claim there is, it is not about slowing down or being present or whatever else this hobby usually gets sold with. It is that hoarding stops being hoarding the moment it has a container and some order to it. The wheel on my wall is storage. This is a record. Same instinct, just pointed somewhere. My friend [Cliford](https://cliford.net/posts/create-dont-consume/) wrote about choosing to create rather than consume, and while he means drawing and crochet and code rather than glue sticks and flyers, the argument underneath is the same one. Consuming is easy. Making is the part you actually remember. Starting is the only genuinely hard bit, and I say that as someone who needed several years and one garden wheel to get there.
+
+This is to say that I have not stopped being the person who leaves a museum with something in her pocket. It just has somewhere to go now and I hope to keep it going when I am back in NYC.
+`
+  },
         "1": {
     id: "1",
     title: "The traces between lines",
@@ -249,10 +290,6 @@ export default function MusingPost() {
             {post.title}
           </h1>
 
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            {post.excerpt}
-          </p>
-
           <div className="flex flex-wrap gap-2 mt-4">
             {post.tags.map((tag) => (
               <span
@@ -271,7 +308,7 @@ export default function MusingPost() {
             src={post.heroImage}
             alt={post.title}
             className={`w-full h-80 md:h-full object-cover border border-border ${
-                post.heroImage?.includes('college') ? '' : 'grayscale'
+                post.keepColor || post.heroImage?.includes('college') ? '' : 'grayscale'
             }`}
             />
           </div>
@@ -285,6 +322,11 @@ export default function MusingPost() {
             // Handle code blocks
             if (line.trim().startsWith('```')) {
               return null; // Skip markers
+            }
+
+            // Handle the page-turning scrapbook embed
+            if (line.trim() === '::scrapbook::') {
+              return <Scrapbook key={index} />;
             }
 
             // Handle headers
@@ -314,9 +356,28 @@ export default function MusingPost() {
 
             // Handle list items
             if (line.trim().startsWith('- ')) {
+              const content = line.replace(/^[\s]*- /, '');
+              const parts = content.split(/(\[.*?\]\(.*?\))/g);
               return (
                 <li key={index} className="ml-4 text-foreground/90 mb-1">
-                  {line.replace(/^[\s]*- /, '')}
+                  {parts.map((part, i) => {
+                    const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
+                    if (linkMatch) {
+                      const [, text, href] = linkMatch;
+                      return (
+                        <a
+                          key={i}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4 hover:text-foreground transition-colors"
+                        >
+                          {text}
+                        </a>
+                      );
+                    }
+                    return part;
+                  })}
                 </li>
               );
             }
@@ -351,7 +412,8 @@ export default function MusingPost() {
             // Handle images
             const imageMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
                 if (imageMatch) {
-                const [, alt, srcKey] = imageMatch;
+                const [, alt, rawKey] = imageMatch;
+                const [srcKey, size] = rawKey.split('|').map((s) => s.trim());
                 const src = imageMap[srcKey];
 
                 if (!src) return null;
@@ -361,7 +423,11 @@ export default function MusingPost() {
                     <img
                         src={src}
                         alt={alt}
-                        className="w-full object-cover border border-border"
+                        className={
+                          size === 'small'
+                            ? 'mx-auto max-h-[32rem] w-auto max-w-full border border-border'
+                            : 'w-full object-cover border border-border'
+                        }
                     />
                     <figcaption className="mt-2 text-xs text-muted-foreground font-mono text-center">
                         {alt}

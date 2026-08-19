@@ -36,6 +36,14 @@ export const blogPosts: Post[] = [
 
 export const musingPosts: Post[] = [
   {
+    id: "6",
+    title: "Finding a way to deal with hoarding",
+    excerpt: "I have always been someone who picks up a small souvenir everywhere I go. Museums, cafes, libraries, and now on trails. Do I ever use them? Not once. What changed this summer was not the hoarding, it was that it finally got a container...",
+    date: "2026-08-19",
+    readTime: "5 min",
+    tags: ["scrapbook", "hoarding", "california", "thoughts"],
+  },
+  {
     id: "5",
     title: "Detours",
     excerpt: "My mom has never been the best with directions. She's the kind of person who fumbles with Google Maps when my dad would task her to navigate us to a new location...",
