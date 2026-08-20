@@ -14,7 +14,7 @@ const experiences: WorkExperience[] = [
     id: "0",
     company: "Decimal AI, Inc.",
     role: "Engineering Intern",
-    period: "May 2026 — Present",
+    period: "May 2026 — Aug 2026",
     description: "",
     highlights: [
       "Building AI agent infrastructure (retrieval, reasoning, execution) and backend APIs powering ticket analysis, code search, and traceable AI-generated responses over live customer codebases.",

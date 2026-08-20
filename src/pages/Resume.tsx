@@ -93,7 +93,7 @@ export default function Resume() {
               <ResumeEntry
                 title="Engineering Intern"
                 organization="Decimal AI, Inc."
-                period="May 2026 — Present"
+                period="May 2026 — Aug 2026"
                 items={[
                 ]}
               />
