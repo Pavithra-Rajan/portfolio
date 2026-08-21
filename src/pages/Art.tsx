@@ -19,6 +19,7 @@ import art13 from "@/assets/art13.jpg";
 import art14 from "@/assets/art14.jpg";
 import art15 from "@/assets/art15.jpg";
 import art16 from "@/assets/art16.jpg";
+import art17 from "@/assets/art17.jpg";
 
 interface Artwork {
   id: string;
@@ -26,15 +27,48 @@ interface Artwork {
   medium: string;
   year: string;
   image: string;
+  size: 'small' | 'medium' | 'large' | 'tall' | 'wide';
 }
 
+/**
+ * Order is load-bearing: the sizes below are hand-packed into 2-row bands that
+ * tile 4 columns exactly (and fall through to 2 columns just as cleanly), so
+ * the collage has no holes. Adding or resizing a piece means re-balancing a band.
+ */
 const artworks: Artwork[] = [
+  // rows 1-2: tall + large + tall
   {
-    id: "1",
-    title: "Flower",
+    id: "17",
+    title: "Window to Somewhere",
+    medium: "Ink on Paper",
+    year: "2026",
+    image: art17,
+    size: "tall",
+  },
+  {
+    id: "3",
+    title: "Butterfly",
     medium: "Ink on Paper",
     year: "2021",
-    image: art1,
+    image: art3,
+    size: "large",
+  },
+  {
+    id: "7",
+    title: "Owl",
+    medium: "Zentangle",
+    year: "2022",
+    image: art7,
+    size: "tall",
+  },
+  // rows 3-4: 2 tall + 4 small
+  {
+    id: "10",
+    title: "The Dress",
+    medium: "Sketch",
+    year: "2021",
+    image: art10,
+    size: "tall",
   },
   {
     id: "2",
@@ -45,11 +79,28 @@ const artworks: Artwork[] = [
     size: "tall",
   },
   {
+    id: "1",
+    title: "Flower",
+    medium: "Ink on Paper",
+    year: "2021",
+    image: art1,
+    size: "small",
+  },
+  {
     id: "4",
     title: "Graveyard Shift",
     medium: "Dotted Art",
     year: "2022",
     image: art4,
+    size: "small",
+  },
+  {
+    id: "9",
+    title: "The Eye",
+    medium: "Line Art",
+    year: "2021",
+    image: art9,
+    size: "small",
   },
   {
     id: "5",
@@ -57,37 +108,16 @@ const artworks: Artwork[] = [
     medium: "Zentangle",
     year: "2022",
     image: art5,
+    size: "small",
   },
-    {
-    id: "9",
-    title: "The Eye",
-    medium: "Line Art",
-    year: "2021",
-    image: art9,
-  },
+  // rows 5-6: large + 2 tall
   {
-    id: "7",
-    title: "Owl",
+    id: "15",
+    title: "Petals",
     medium: "Zentangle",
-    year: "2022",
-    image: art7,
-    size: "tall",
-  },
-  {
-    id: "8",
-    title: "Feathered Friend",
-    medium: "Zentangle",
-    year: "2016",
-    image: art8,
-    size: "tall",
-  },
-  {
-    id: "10",
-    title: "The Dress",
-    medium: "Sketch",
-    year: "2021",
-    image: art10,
-    size: "tall",
+    year: "2019",
+    image: art15,
+    size: "large",
   },
   {
     id: "6",
@@ -98,13 +128,6 @@ const artworks: Artwork[] = [
     size: "tall",
   },
   {
-    id: "11",
-    title: "Mickey and Minnie",
-    medium: "Ink on Paper",
-    year: "2023",
-    image: art11,
-  },
-  {
     id: "12",
     title: "Burj Khalifa",
     medium: "Sketch",
@@ -112,28 +135,14 @@ const artworks: Artwork[] = [
     image: art12,
     size: "tall",
   },
+  // rows 7-8: 3 tall + 2 small
   {
-    id: "13",
-    title: "Be Creative",
-    medium: "Doodles",
-    year: "2017",
-    image: art13,
-  },
-    {
-    id: "15",
-    title: "Petals",
+    id: "8",
+    title: "Feathered Friend",
     medium: "Zentangle",
-    year: "2019",
-    image: art15,
-    size: "large",
-  },
-  {
-    id: "14",
-    title: "Guitar",
-    medium: "Sketch",
-    year: "2019",
-    image: art14,
-    size: "tall"
+    year: "2016",
+    image: art8,
+    size: "tall",
   },
   {
     id: "16",
@@ -144,12 +153,28 @@ const artworks: Artwork[] = [
     size: "tall",
   },
   {
-    id: "3",
-    title: "Butterfly",
+    id: "14",
+    title: "Guitar",
+    medium: "Sketch",
+    year: "2019",
+    image: art14,
+    size: "tall",
+  },
+  {
+    id: "11",
+    title: "Mickey and Minnie",
     medium: "Ink on Paper",
-    year: "2021",
-    image: art3,
-    size: "large",
+    year: "2023",
+    image: art11,
+    size: "small",
+  },
+  {
+    id: "13",
+    title: "Be Creative",
+    medium: "Doodles",
+    year: "2017",
+    image: art13,
+    size: "small",
   },
 ];
 
@@ -190,7 +215,7 @@ export default function Art() {
         </header>
 
         {/* Masonry-style collage grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[140px] md:auto-rows-[180px]">
+        <div className="grid grid-flow-row-dense grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[140px] md:auto-rows-[180px]">
           {artworks.map((artwork, index) => (
             <div
               key={artwork.id}
