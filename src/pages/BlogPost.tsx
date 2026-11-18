@@ -9,6 +9,13 @@ import mlh1 from "@/assets/mlh-1.png";
 import mlh2 from "@/assets/mlh-2.png";
 import mlh3 from "@/assets/mlh-3.png";
 import mlh4 from "@/assets/mlh-4.png";
+
+// Images for posts that keep their photos in a per-post folder, keyed by the
+// same /src/assets/... path the markdown references.
+const folderImages = import.meta.glob<string>("/src/assets/doors/*", {
+  eager: true,
+  import: "default",
+});
 interface BlogPost {
   id: string;
   title: string;
@@ -21,6 +28,67 @@ interface BlogPost {
 }
 
 const blogPosts: Record<string, BlogPost> = {
+  "4": {
+    id: "4",
+    title: "When One Door Closes",
+    date: "2026-11-18",
+    readTime: "7 min",
+    tags: ["Conferences", "Women in Tech", "Career", "Personal Growth"],
+    heroImage: null,
+    content: `
+![SWE neon sign at WE'26 in Boston](/src/assets/doors/swe-neon-sign.jpg)
+
+Now, from the title of this article, you might wonder if this is yet another sappy motivational story. Unfortunately, I wish I had a more inspiring story to tell, but I am an unemployed master's student (for now) still trying to find her way.
+
+I wanted to write this as a personal note, something I can come back and read on the harder days. Or perhaps for those who stumbled upon this through my RSS subscribers (which, I believe, currently consists of three good friends), or maybe even LinkedIn. And, hopefully, a recruiter or two.
+
+The last month has been quite eventful. I was in San Francisco for an onsite interview loop, which unfortunately ended in a rejection. But the experience gave me some valuable insights into system design interviews, and I walked away having learned quite a bit. Even if it was just two days, I loved being back in a city where I had spent a quarter of this year during my summer internship. I also got to visit SFMOMA again, where the RM exhibition was on display. It was wonderful. Perhaps that deserves an article of its own.
+
+But coming back to doors closing, I was in San Francisco when I received an email saying that GHC had been cancelled. I was fortunate enough to have received a scholarship from my university that covered the full conference pass, hotel stay, and even flights to LA. Naturally, it was quite disheartening. I had been looking forward to attending the sessions, meeting women in tech, and being part of the community. A couple of hours later, however, my university reached out with another opportunity. There was a conference called WE'26 by SWE happening in Boston the following week, and they wanted to know if I was interested. I didn't think too much about it and simply filled out the details. A week later, everything was booked. Tickets, accommodation, the works. I was going to Boston in two weeks!
+
+Around the same time, LinkedIn was filled with posts discussing the impact of GHC's cancellation, along with various theories about why it happened and what it meant for the larger community. I'll leave those discussions aside because, frankly, we don't know exactly what happened.
+
+## Speaking at BuildHer+ Summit
+
+![Navigating Your First Tech Role panel at the BuildHer+ Summit](/src/assets/doors/buildher-panel.jpeg)
+
+Somewhere in between, I came across a virtual event that caught my attention: the BuildHer+ Summit. I signed up and noticed an opportunity to speak during one of the sessions. I figured, why not? To my surprise, I was selected as a panelist for a topic that really resonated with me: navigating your first tech role. I had a wonderful time talking about my experiences, the challenges and lessons from my first full-time role, transitioning to my master's, and finding myself back in an internship role again. My co-panelists were incredibly accomplished and lovely to speak with. The moderator did a fantastic job bringing our perspectives together, asking thoughtful questions, and adding her own insights along the way. (She also leads recruiting at Palo Alto Networks!)
+
+## WE’26 Conference
+
+The following week, I was off to Boston with a group of 20 students. The hotel was super fancy, and even the conference registration was fun. We collected our IDs on the first day, along with these really cool ribbons to attach to them. Small things, but they made the experience feel special.
+
+![NYU cohort heading to WE'26](/src/assets/doors/nyu-group.jpg)
+
+![Conference badge with ribbons](/src/assets/doors/badge-ribbons.jpeg)
+
+Day 1 was packed with sessions, followed by the career fair in the afternoon. I heard there were around 14,000 attendees in one convention center, predominantly women. The keynote was incredibly empowering. I particularly loved how Elissa spoke with such conviction and how she brought her real-life experiences into the conversation. Her message about how much we really need to change to fit into different spaces, and the importance of finding our own voices, felt both reassuring and achievable.
+
+![Welcome to WE'26 keynote screen](/src/assets/doors/welcome-we26.jpg)
+
+I also attended two Amazon sessions. One was about navigating different career paths within Amazon, while the other, which quickly became a favourite, was a panel on Responsible AI. This was especially interesting given that Responsible AI is also a course I'm taking this semester. A few takeaways stuck with me throughout the day. One of the biggest was simply: DON'T STRESS. This was emphasised more than once, and perhaps it was something I needed to hear. Having a support system and finding mentors isn't something that needs to follow a fixed timeline. These relationships can develop throughout your career. I also loved the Ford session, which touched on how simply introducing AI into an existing process doesn't automatically make it better. The emphasis was on incremental building and making thoughtful improvements rather than adding technology for the sake of it. A pretty important reminder, especially in the current AI landscape.
+
+Then came the career fair. It was overwhelming, to say the least. I am fairly certain I saw at least 2,000 people while descending the escalator, and everyone seemed so prepared. Despite all the sessions on imposter syndrome, I could feel it creeping in. I spoke to representatives from around 13 companies that day. Some queues were longer than others, but I think the longest I waited was about 20 minutes. I managed to have some genuinely meaningful conversations, and even where the conversations were shorter, I made an effort to connect. But constantly delivering an elevator pitch, introducing myself, and trying to make each interaction count was exhausting. At the same time, I couldn't help thinking about the people representing these companies. Imagine having to speak to hundreds of candidates, one after another, and make each conversation count.
+
+![At the career fair in front of the sponsor wall](/src/assets/doors/career-fair-sponsor-wall.png)
+
+Day 2 felt much better. I think I was more prepared, a little more comfortable, and less overwhelmed by the sheer scale of everything. I attended a few more sessions before heading back to the career fair. One that stood out was about building a more inclusive world and the curb-cut effect which is designing for accessibility often ends up benefiting everyone. I also volunteered at the NYU booth for an hour. It was great getting to speak with people interested in NYU and its courses, and sharing a little about my own experience.
+
+After all that, I made my way to Snowport. It was pouring, I was completely drenched, but I managed to get some really good ramen in the rain. Honestly, a pretty good way to end the day. Oh, and somewhere in those two days, I also managed to accumulate an unreasonable amount of conference merchandise.
+
+![A rainy afternoon in Boston](/src/assets/doors/boston-rain.jpg)
+
+![An unreasonable amount of conference merch](/src/assets/doors/conference-merch.jpg)
+
+## Back to NYC: Next Gen Girls: Tech Summit
+
+Coming back from Boston meant being immediately greeted by a mountain of assignments. The conference had to make way for coursework, deadlines, and the usual master's student chaos. That same week, I also attended the Next Gen Girl Summit. It was lovely meeting more people, having conversations, and even getting to meet one of the speakers from GHC. We had a nice conversation about the cancellation and the conference community. I started the event with a good matcha and left with some great conversations and new connections.
+
+Looking back, it is interesting how much happened in such a short span of time, all of it stemming from one unexpected email. I started the month with an interview rejection and the disappointment of a conference I had been looking forward to being cancelled. Neither was particularly pleasant at the time. But in their place came new experiences, conversations, opportunities to share my own story, and the chance to meet so many wonderful women.
+
+I don't think every closed door necessarily leads to something better, and I don't want to turn every disappointment into a motivational lesson. Sometimes a rejection is just a rejection, and sometimes things don't work out. That's part of it. But this month reminded me that there are still so many things happening around us, sometimes in places we weren't even looking. There are communities to find, conversations to have, people to learn from, and opportunities we might never have considered otherwise.
+`
+  },
   "2": {
     id: "2",
     title: "How can your localhost:8080 grow up and move out?",
@@ -525,6 +593,7 @@ export default function BlogPost() {
                 '/src/assets/mlh-2.png': mlh2,
                 '/src/assets/mlh-3.png': mlh3,
                 '/src/assets/mlh-4.png': mlh4,
+                ...folderImages,
               };
               const imageSrc = imageMap[src] || src;
               return (

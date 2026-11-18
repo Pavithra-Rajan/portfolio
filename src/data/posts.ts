@@ -9,6 +9,14 @@ export interface Post {
 
 export const blogPosts: Post[] = [
   {
+    id: "4",
+    title: "When One Door Closes",
+    excerpt: "Now, from the title of this article, you might wonder if this is yet another sappy motivational story. Unfortunately, I wish I had a more inspiring story to tell, but I am an unemployed master's student (for now) still trying to find her way...",
+    date: "2026-11-18",
+    readTime: "7 min",
+    tags: ["Conferences", "Women in Tech", "Career", "Personal Growth"],
+  },
+  {
     id: "3",
     title: "How I Became an MLH Fellow?",
     excerpt: "It was a Tuesday afternoon when I heard the familiar ping of a new email notification. Naturally, I assumed it was another rejection. At that point, I had applied to nearly 400 summer...",
