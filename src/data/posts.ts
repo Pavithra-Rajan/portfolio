@@ -9,6 +9,14 @@ export interface Post {
 
 export const blogPosts: Post[] = [
   {
+    id: "5",
+    title: "I built a box so you can break it",
+    excerpt: "There is a very specific kind of panic that comes from SSHing into a server and seeing \"No space left on device\" on a disk that, according to every tool you know, has plenty of space...",
+    date: "2026-11-28",
+    readTime: "5 min",
+    tags: ["Linux", "SRE", "Side Project", "Open Source"],
+  },
+  {
     id: "4",
     title: "When One Door Closes",
     excerpt: "Now, from the title of this article, you might wonder if this is yet another sappy motivational story. Unfortunately, I wish I had a more inspiring story to tell, but I am an unemployed master's student (for now) still trying to find her way...",

@@ -9,10 +9,12 @@ import mlh1 from "@/assets/mlh-1.png";
 import mlh2 from "@/assets/mlh-2.png";
 import mlh3 from "@/assets/mlh-3.png";
 import mlh4 from "@/assets/mlh-4.png";
+import brokenboxGif from "@/assets/brokenbox/brokenbox.gif";
+import brokenboxLightGif from "@/assets/brokenbox/brokenbox-light.gif";
 
 // Images for posts that keep their photos in a per-post folder, keyed by the
 // same /src/assets/... path the markdown references.
-const folderImages = import.meta.glob<string>("/src/assets/doors/*", {
+const folderImages = import.meta.glob<string>("/src/assets/{doors,brokenbox}/*", {
   eager: true,
   import: "default",
 });
@@ -25,9 +27,94 @@ interface BlogPost {
   tags: string[];
   content: string;
   heroImage?: string;
+  // Show the hero at its natural aspect ratio, in color, instead of cropped and grayscale.
+  heroFit?: "contain";
+  // Optional light-mode variant of heroImage; heroImage is then shown only in dark mode.
+  heroImageLight?: string;
 }
 
 const blogPosts: Record<string, BlogPost> = {
+  "5": {
+    id: "5",
+    title: "I built a box so you can break it",
+    date: "2026-11-28",
+    readTime: "5 min",
+    tags: ["Linux", "SRE", "Side Project", "Open Source"],
+    heroImage: brokenboxGif,
+    heroImageLight: brokenboxLightGif,
+    heroFit: "contain",
+    content: `
+There is a very specific kind of panic that comes from SSHing into a server and seeing "No space left on device" on a disk that, according to every tool you know, has plenty of space. I've been there. In my two years of SRE work, I learnt that most production incidents aren't exotic. They're usually the same twenty-odd problems wearing different hats. And of course, we can't forget the classic "just restart it" fix, which, annoyingly, often works.
+
+The biggest catch is that you can't really practise them. Nobody hands you a production server and says "go on, break it." And reading a Stack Overflow answer about deleted files still held open by a process is very different from hunting down that process yourself while a web app is quietly falling over.
+
+So I built [brokenbox](https://brokenbox.org).
+
+It's a small command-line tool that boots a fresh Linux VM on your own machine, quietly breaks something inside it, and hands you the keys. You SSH in, figure out what's wrong, fix it, and ask brokenbox to check your work. If you make things worse (you will, I did), you reset it and try again.
+
+## Where it started: SadServers
+
+I'd be lying if I said this idea came out of nowhere. A while back I came across [SadServers](https://sadservers.com), which gives you a broken Linux server in your browser and asks you to fix it. If you haven't tried it, you should. It's genuinely great, and it's the reason I started thinking of troubleshooting as something you can practise rather than something that just happens to you. You can think of it as LeetCode for DevOps, in a way. I stumbled upon it through a LinkedIn post by someone who had flunked their Meta interview for a platform engineering role.
+
+But the more I used it, the more I noticed I wanted a slightly different thing.
+
+- The servers run on AWS EC2 VMs, on a timer. If I got pulled into an assignment halfway through, the session was gone. Or if I was still learning something new and reading through the docs, I'd lose my session.
+- I wanted to leave a box broken for days, poke at it whenever I had twenty minutes, and break it worse just to see what happened.
+
+> None of this is a criticism. Running real servers for thousands of strangers costs money (their FAQ mentions they've provisioned close to a million VMs), and timers are how you keep that sustainable. I just wanted the broken box on my own machine.
+
+
+## Whiteboarding it
+
+![Whiteboarding brokenbox on my iPad](/src/assets/brokenbox/whiteboard.jpg)
+
+Before implementing it, I did what I always try to do: open my iPad (an upgrade from my Muji notebooks) and brain-dump everything I wanted, along with some notes on the technologies I'd need. That's the actual page above. Doing this got me thinking about three questions.
+
+**How do I make a fresh VM fast?** Installing Debian from scratch for every attempt would take forever. So brokenbox downloads a Debian 12 cloud image once and bakes it into a "golden" image with all the tools preinstalled. Every scenario then gets a thin copy-on-write disk on top of it. The first build takes about five minutes. After that, starting a scenario takes seconds.
+
+**How do I hide the answer?** This was the big one. In most scenarios you have sudo. If the script that broke the machine is sitting somewhere on the disk, you can just read it and you're done. So the setup and check scripts never touch the VM's disk at all. They're piped to root over SSH and run straight from memory. Anything the checker needs to know (like the original PID of a process you're not allowed to restart) is stored on the host, not in the VM. After setup, the journal and shell history get wiped too. No peeking.
+
+**How do I let people undo their mistakes?** Right after the machine is broken, brokenbox takes a libvirt snapshot of the disk and the memory. A reset takes you straight back to that freshly broken state. One fun thing I didn't see coming is that restoring a memory snapshot also rewinds the VM's clock, which quietly breaks anything that cares about time. So now every reset also syncs the clock back to the host.
+
+The whole thing is plain Python with no external dependencies, sitting on top of KVM, libvirt and cloud-init. Very boring technology, which is exactly what you want underneath something whose job is to break.
+
+## Where the scenarios come from
+
+I didn't want to make up problems. Invented problems tend to be either too easy or strange puzzles nobody would ever hit in real life. I wanted the ones that real people hit, on real servers, at inconvenient hours.
+
+So I went to where those people go (or maybe used to go): Stack Exchange. Using the official API, I ran 70 searches across Server Fault, Unix & Linux, Ask Ubuntu, Super User and DBA, one for each classic "my server is broken" symptom, sorted by votes. That came back with around 750 questions.
+
+From there I kept only the problems that:
+
+- can be reproduced inside a single Debian VM,
+- can be checked automatically from inside that VM,
+- and that people actually run into. Votes were a rough measure here. The "could not get lock /var/lib/dpkg" question has over a thousand upvotes, which tells you exactly how many of us have stared at that message.
+
+That left 41 ideas. I've built 15 of them so far, from ghost-space (the disk is full, but nothing is using it) to tls-chain (works in my browser, fails with curl) and zombie-horde (hundreds of undead processes, very seasonal). P.S. Many of these are also problems I ran into myself during on-call rotations. I used to keep a notes page with several tabs of important commands and references. It genuinely helped me, and it was lovely to look back on during my last working day before I left for my master's.
+
+I only took the problem pattern. The story, the app, the names, the setup and the check are all written fresh. Stack Exchange content is licensed CC BY-SA, so every scenario lists the questions that inspired it, with links. Some symptoms are universal (a full disk is a full disk), so a few overlap with ideas on SadServers too. For those, I deliberately picked a different story, root cause and check.
+
+Writing a scenario turned out to be harder than solving one. You have to break something reliably, make sure the break survives a snapshot, and write a checker that can tell a real fix from a lucky workaround. More than once I broke a VM in a way I then couldn't fix myself, which I'm choosing to call research.
+
+## Deploying and Hosting
+
+Once the CLI worked, it needed a home. I built a small landing page, deployed it to Netlify and bought brokenbox.org. If you've read [my post on hosting](https://pavithra.dev/blogs/2), you already know where this is going.
+
+Netlify gave me a green tick: "DNS verification was successful." The site loaded over HTTP. However, over HTTPS, the browser refused to connect. So I did what I'd tell anyone using brokenbox to do which is to stop trusting the dashboard and check what's actually going on. curl showed that Netlify was handing out its own default certificate instead of one for brokenbox.org. "DNS verified" just meant Netlify was allowed to ask for a certificate. It hadn't actually got one yet. dig showed the nameservers were right and nothing was blocking Let's Encrypt. Nothing was broken. It just hadn't happened yet. A good friend told me to just ask "Claudie", but my ego wouldn't let me. AI has already taken enough of my developer and debugging skills (minimal as they are).
+
+The irony isn't lost on me. I built a tool for debugging broken servers, and the first thing that wasn't completely working was its own website. I followed the troubleshooting doc that Netlify pointed me to and tried every step it mentioned, but none of them really worked. Eventually, I just deleted the custom domain and recreated it, and that seemed to fix it, weirdly reminding me of the restart fix. 
+
+## Let's break some things
+
+I built brokenbox because I wanted it, but I'd really love for other people to use it. If you're preparing for SRE or DevOps interviews, learning Linux, or you just enjoy the particular joy of finding the one wrong character in a config file, give it a go. All you need is a Linux machine (sorry, non-Linux users, consider this my propaganda to get you to switch to Linux) with KVM, and the setup is on [GitHub](https://github.com/Pavithra-Rajan/brokenbox).
+
+And please, suggest scenarios. I'm especially after the problem that once ate your whole weekend. You can open an issue describing it, or send a PR. A scenario is just a folder with three files: a short description, a script that breaks things, and a script that checks the fix. There are still 26 ideas on my list, but I'd much rather build yours.
+
+Now go break something. On purpose, this time.
+
+![list all scenarios](/src/assets/brokenbox/bb-list.png)
+`
+  },
   "4": {
     id: "4",
     title: "When One Door Closes",
@@ -434,6 +521,10 @@ export default function BlogPost() {
     );
   }
 
+  const heroClass = post.heroFit === "contain"
+    ? "w-full h-auto border border-border"
+    : "w-full h-64 md:h-80 object-cover grayscale border border-border";
+
   return (
     <Layout>
       <article className="max-w-2xl">
@@ -475,10 +566,17 @@ export default function BlogPost() {
 
         {post.heroImage && (
           <div className="mb-8 opacity-0 animate-fade-in-up" style={{ animationFillMode: 'forwards', animationDelay: '100ms' }}>
+            {post.heroImageLight && (
+              <img
+                src={post.heroImageLight}
+                alt={post.title}
+                className={`dark:hidden ${heroClass}`}
+              />
+            )}
             <img
               src={post.heroImage}
               alt={post.title}
-              className="w-full h-64 md:h-80 object-cover grayscale border border-border"
+              className={`${post.heroImageLight ? "hidden dark:block " : ""}${heroClass}`}
             />
           </div>
         )}
