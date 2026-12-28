@@ -17,7 +17,7 @@ const projects: Project[] = [
     title: "Expense Tracker App",
     description: "A web application to track personal expenses with features like adding, editing, deleting expenses, and visualizing spending patterns. Conducted stress testing with JMeter.",
     techStack: ["HTML", "CSS", "JavaScript", "JMeter"],
-    outcome: "As part of NITC Web Design and Programming Course Project, S8 2023",
+    outcome: "NITC Web Design and Programming Course Project, S8 2023",
     link: "https://github.com/Pavithra-Rajan/Expense-Tracker-App"
   },
   {
@@ -25,7 +25,7 @@ const projects: Project[] = [
     title: "Cache Performance Evaluation and Parallelism Analysis",
     description: "Analyzed cache performance by comparing hit time, miss rate, and AMAT while varying L1 and L2 cache sizes.",
     techStack: ["Python", "gem5 simulator", "C", "CUDA"],
-    outcome: "As part of NITC Computer Architecture Course Project, S8 2023",
+    outcome: "NITC Computer Architecture Course Project, S8 2023",
     link: "https://github.com/Pavithra-Rajan/Computer-Architecture"
   },
   {
@@ -33,7 +33,7 @@ const projects: Project[] = [
     title: "Intelligent Photo Album Organizer",
     description: "A photo album organizer that categorizes and tags images using AWS Rekognition and stores it into S3 with metadata on OpenSearch",
     techStack: ["AWS OpenSearch", "Rekognition", "CloudFormation", "AWS Lex", "Lambda", "S3"],
-    outcome: "As part of NYU Cloud Computing Course Assignment 3, Fall 2025",
+    outcome: "NYU Cloud Computing Course Assignment 3, Fall 2025",
     link: "https://github.com/Pavithra-Rajan/CS-GY-9223-Cloud-Assg3-Album"
   },
   {
@@ -41,7 +41,7 @@ const projects: Project[] = [
     title: "Dining Concierge Chatbot",
     description: "A web-based interactive dining concierge chatbot using Amazon Lex powered with Yelp API integration",
     techStack: ["AWS Lex", "Lambda", "SQS", "SES", "DynamoDB", "API Gateway", "AWS OpenSearch"],
-    outcome: "As part of NYU Cloud Computing Course Assignment 1, Fall 2025",
+    outcome: "NYU Cloud Computing Course Assignment 1, Fall 2025",
     link: "https://github.com/Pavithra-Rajan/Dining-Concierge-Chatbot"
   },
   {
@@ -49,7 +49,7 @@ const projects: Project[] = [
     title: "Consumer Buying Behavior Prediction",
     description: "A web application that predicts consumer buying behavior using machine learning algorithms",
     techStack: ["Python", "EDA", "XGB", "FastAPI", "ReactJS"],
-    outcome: "Developed as part of NITCkathon 2023, First Runner Up",
+    outcome: "Developed for NITCkathon 2023, First Runner Up",
     link: "https://github.com/LearningRate-0"
   },
   {
@@ -57,7 +57,7 @@ const projects: Project[] = [
     title: "swimiNIT",
     description: "A mobile app to manage NITC\'s swimming pool users and employees following SDLC principles and Agile methodology",
     techStack: ["Flutter", "Firebase", "SDLC"],
-    outcome: "As part of NITC Software Engineering Laboratory Course Project, S7 2022",
+    outcome: "NITC Software Engineering Laboratory Course Project, S7 2022",
     link: "https://github.com/Pavithra-Rajan/swimiNIT"
   },
   {
@@ -65,7 +65,7 @@ const projects: Project[] = [
     title: "AWS EKS Deployment Pipeline",
     description: "A persistent To-Do application deployed on AWS EKS with CI/CD pipeline and monitoring",
     techStack: ["EKS", "Docker", "Prometheus"],
-    outcome: "As part of NYU Cloud Computing Course Assignment 2, Fall 2025",
+    outcome: "NYU Cloud Computing Course Assignment 2, Fall 2025",
     link: "https://github.com/Pavithra-Rajan/EKS-Deployment"
   },
   {
@@ -73,7 +73,7 @@ const projects: Project[] = [
     title: "VSAT link encryption PoC",
     description: "A PoC to indicate the relevance of E2E and Digital signatures in VSAT links to ensure confidentiality and integrity of data",
     techStack: ["virsh", "networking", "FastAPI", "mitmproxy"],
-    outcome: "As part of NYU Information Security and Privacy Course Project, Fall 2025",
+    outcome: "NYU Information Security and Privacy Course Project, Fall 2025",
     link: "https://github.com/Pavithra-Rajan/CS-GY-G6813-VSAT-Link-Encryption"
   },
   {
@@ -81,7 +81,7 @@ const projects: Project[] = [
     title: "VulCAN: Vulnerability Code Analyser",
     description: "A scalable code vulnerability analyser for GitHub repositories hosted on AWS",
     techStack: ["JavaScript", "AWS Fargate", "SQS", "SES", "S3", "RDS", "Flask", "Semgrep"],
-    outcome: "As part of NYU Cloud Computing Course Project, Fall 2025",
+    outcome: "NYU Cloud Computing Course Project, Fall 2025",
     link: "https://github.com/NYU-Cloud/Vulnerability-Detector"
   },
   {
@@ -89,7 +89,7 @@ const projects: Project[] = [
     title: "Zone",
     description: "An Agentic event scheduler powered by Gemini and Google Cal API to plan your day effectively with time blockings",
     techStack: ["React", "FastAPI", "Gemini API", "Google Calendar API"],
-    outcome: "Developed as part of ODSC 2025 Hackathon, NYC",
+    outcome: "Developed for ODSC 2025 Hackathon, NYC",
     link: "https://github.com/Pavithra-Rajan/zone"
   },
   {
@@ -97,7 +97,7 @@ const projects: Project[] = [
     title: "Weekwise",
     description: "An AI assistant powered by Claude API to derive insights from the syllabus and generate a weekwise plan for the semester with important deadlines and events highlighted.",
     techStack: ["React", "FastAPI", "Claude API", "Google Calendar API"],
-    outcome: "Developed as part of EmpireHacks 2025, Cornell Tech, NYC",
+    outcome: "Developed for EmpireHacks 2025, Cornell Tech, NYC",
     link: "https://github.com/Pavithra-Rajan/weekwise"
   },
   {
@@ -105,7 +105,7 @@ const projects: Project[] = [
     title: "Align",
     description: "An AI powered job search platform by leveraging high-performance vector search and reasoning with Claude to connect candidates with the most relevant roles based on their resumes.",
     techStack: ["React", "AWS Lambda", "AWS Bedrock", "Python", "AOSS"],
-    outcome: "Developed as part of a take-home assessment",
+    outcome: "Developed for a take-home assessment",
     link: "https://github.com/Pavithra-Rajan/align"
   },
   {
@@ -129,8 +129,32 @@ const projects: Project[] = [
     title: "Tunnel Vision",
     description: "An NYC subway activity visualiser that aggregates live train status by borough and correlates it with historical weather and ridership. Per-borough Prophet models predict next-hour ridership on live weather.",
     techStack: ["FastAPI", "React", "Apache Spark", "Apache Kafka"],
-    outcome: "As part of NYU Big Data Course Project, Spring 2026",
+    outcome: "NYU Big Data Course Project, Spring 2026",
     link: "https://github.com/CS-GY-6513-Project/Tunnel-Vision"
+  },
+  {
+    id: "16",
+    title: "brokenbox",
+    description: "A command-line tool for practising Linux troubleshooting on your own machine. It boots a disposable VM, quietly breaks something inside it, and checks your fix once you've SSHed in and solved it.",
+    techStack: ["Python", "Bash", "KVM", "libvirt", "cloud-init"],
+    outcome: "Open-source side project, Fall 2026",
+    link: "https://github.com/Pavithra-Rajan/brokenbox"
+  },
+  {
+    id: "17",
+    title: "Inverted Indexer",
+    description: "A search engine built from scratch over the 8.8M passages of MS MARCO. It builds a block-compressed inverted index with an external merge, then serves BM25-ranked results with snippets from the command line or a browser.",
+    techStack: ["C++", "Python", "BM25", "Varbyte compression"],
+    outcome: "NYU Web Search Engines Course Project, Fall 2026",
+    link: "https://github.com/Pavithra-Rajan/Inverted-Indexer"
+  },
+  {
+    // Repo isn't public yet; add `link` once it is
+    id: "18",
+    title: "Index Tiering",
+    description: "A small BM25 search engine that compares query processing over a full inverted index against a tiered one, on the MS MARCO passage ranking collections of up to 138M passages.",
+    techStack: ["Python", "NumPy", "BM25", "MS MARCO"],
+    outcome: "NYU Web Search Engines Course Project, Fall 2026",
   },
 ];
 
@@ -159,14 +183,18 @@ export default function Projects() {
               style={{ animationFillMode: 'forwards', animationDelay: `${(index + 1) * 75}ms` }}
             >
               <h3 className="font-mono font-medium text-lg mb-3">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline underline-offset-4"
-              >
-                {project.title}
-              </a>
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline underline-offset-4"
+                >
+                  {project.title}
+                </a>
+              ) : (
+                project.title
+              )}
             </h3>
               
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
