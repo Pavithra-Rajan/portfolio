@@ -66,6 +66,7 @@ export default {
           light: "hsl(var(--ink-light))",
           faded: "hsl(var(--ink-faded))",
         },
+        annotate: "hsl(var(--annotate))",
         paper: {
           DEFAULT: "hsl(var(--paper))",
           dark: "hsl(var(--paper-dark))",

@@ -43,6 +43,12 @@
     --ink-faded: 0 0% 50%;
     --paper: 45 30% 96%;
     --paper-dark: 40 20% 92%;
+    --annotate: 4 62% 48%;
+    --case: 212 20% 36%;
+    --case-edge: 212 24% 22%;
+    --pleat: 45 30% 96%;
+    --pleat-fold: 40 15% 80%;
+    --pleat-edge: 0 0% 50%;
     --key-bg: 40 10% 94%;
     --key-shadow: 40 15% 80%;
     --key-pressed: 40 10% 88%;
@@ -100,6 +106,12 @@
     --ink-faded: 40 10% 50%;
     --paper: 0 0% 6%;
     --paper-dark: 0 0% 10%;
+    --annotate: 6 70% 64%;
+    --case: 212 18% 34%;
+    --case-edge: 212 16% 52%;
+    --pleat: 40 8% 34%;
+    --pleat-fold: 40 8% 22%;
+    --pleat-edge: 40 8% 46%;
     --key-bg: 0 0% 12%;
     --key-shadow: 0 0% 5%;
     --key-pressed: 0 0% 18%;
@@ -183,6 +195,22 @@
       0 0 0 0 hsl(var(--key-shadow)),
       0 1px 0 0 hsl(var(--key-shadow) / 0.5),
       inset 0 1px 2px 0 hsl(var(--ink) / 0.1);
+  }
+
+  /* Highlighter stroke for paper titles */
+  .paper-highlight {
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.2em,
+      hsl(var(--spine-2)) 0.4em,
+      hsl(var(--spine-2)) calc(100% - 0.4em),
+      transparent calc(100% - 0.2em)
+    );
+    background-size: 100% 55%;
+    background-position: 0 85%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Typewriter underline effect */
@@ -594,5 +622,32 @@
     .sb-caption.cap-out {
       animation: none;
     }
+  }
+}
+
+/* Sheets dropping onto the pile (PaperPile) */
+@keyframes paper-fall {
+  0% {
+    opacity: 0;
+    translate: var(--fall-x) 0 300px;
+    rotate: var(--fall-turn);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    translate: 0 0 0;
+    rotate: 0deg;
+    animation-timing-function: ease-out;
+  }
+  87% {
+    translate: 0 0 5px;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0 0;
+    rotate: 0deg;
   }
 }

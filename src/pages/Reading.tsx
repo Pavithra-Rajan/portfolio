@@ -1,6 +1,9 @@
 import { Layout } from "@/components/Layout";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useSearchParams } from "react-router-dom";
+import { PaperStack } from "@/components/PaperStack";
+import { paperDisplay } from "@/data/papers";
 
 interface Book {
   id: string;
@@ -25,15 +28,48 @@ const covers: Record<string, string> = Object.fromEntries(
 
 const books: Book[] = [
   {
+    id: "pride-and-prejudice",
+    title: "Pride and Prejudice",
+    author: "Jane Austen",
+    year: "1813",
+    status: "reading",
+    outline: [
+      "Elizabeth Bennet, Mr. Darcy, and two very wrong first impressions.",
+      "Being quick to judge is its own kind of pride.",
+    ],
+  },
+  {
     id: "dots-and-lines",
     title: "Dots and Lines",
     author: "Anthony Bonato",
     year: "2025",
-    status: "reading",
+    status: "finished",
     outline: [
       "The hidden networks behind social media, AI, and nature.",
       "Graph theory smuggled in as storytelling where dots, lines, and everything they connect.",
       "Picked off the shelf at the Cupertino library, Santa Clara.",
+    ],
+  },
+  {
+    id: "sense-and-sensibility",
+    title: "Sense and Sensibility",
+    author: "Jane Austen",
+    year: "1811",
+    status: "finished",
+    outline: [
+      "Elinor keeps it all in, Marianne lets it all out, and both get their hearts broken.",
+      "Staying composed doesn't mean feeling any less.",
+    ],
+  },
+  {
+    id: "i-am-malala",
+    title: "I Am Malala",
+    author: "Malala Yousafzai",
+    year: "2013",
+    status: "finished",
+    outline: [
+      "A girl from Swat Valley who spoke up for school and was shot for it.",
+      "It's as much about a father who never asked her to be quieter.",
     ],
   },
   {
@@ -458,6 +494,10 @@ function Shelf({
 
 export default function Reading() {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const view = searchParams.get("view") === "papers" ? "papers" : "books";
+  const setView = (next: "books" | "papers") =>
+    setSearchParams(next === "papers" ? { view: "papers" } : {}, { replace: true });
 
   return (
     <Layout>
@@ -467,14 +507,41 @@ export default function Reading() {
             // Reading
           </p>
           <h1 className="text-2xl md:text-3xl font-mono font-medium mb-4">
-            The bookshelf
+            {view === "books" ? "The bookshelf" : "The stack of papers"}
           </h1>
           <p className="text-muted-foreground max-w-xl">
-            Books I'm reading, have read, or am circling. Pull a spine from
-            the shelf to see its outline.
+            {view === "books"
+              ? "Books I'm reading, have read, or am circling. Pull a spine from the shelf to see its outline."
+              : paperDisplay === "pile"
+                ? "Papers read for class, piled up on the desk. Pull a sheet out of the pile, or pick one from the list."
+                : "Papers read for class, fanned out in an accordion file. Pull a sheet out of the fan, or pick one from the list."}
           </p>
+          <div className="mt-8 flex gap-3" role="tablist" aria-label="Reading view">
+            <button
+              role="tab"
+              aria-selected={view === "books"}
+              className={`key ${view === "books" ? "active" : ""}`}
+              onClick={() => setView("books")}
+            >
+              books
+            </button>
+            <button
+              role="tab"
+              aria-selected={view === "papers"}
+              className={`key ${view === "papers" ? "active" : ""}`}
+              onClick={() => setView("papers")}
+            >
+              papers
+            </button>
+          </div>
         </header>
 
+        {view === "papers" ? (
+          <div className="opacity-0 animate-fade-in-up" style={{ animationFillMode: 'forwards' }}>
+            <PaperStack />
+          </div>
+        ) : (
+        <>
         <div className="space-y-14">
           {shelves.map((shelf, shelfIndex) => {
             const shelfBooks = books.filter((b) => b.status === shelf.status);
@@ -496,6 +563,8 @@ export default function Reading() {
             // {books.length} books on the shelf. Recommendations always welcome.
           </p>
         </div>
+        </>
+        )}
       </div>
 
       {/* Pulled-out book */}
