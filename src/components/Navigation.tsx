@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { isPlainKeyPress } from "@/lib/shortcuts";
 import { playNavigationKeySound } from "./TypewriterText";
 import { ThemeToggle } from "./ThemeToggle";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 
 const navItems = [
@@ -15,37 +15,49 @@ const navItems = [
   { label: "Reading", path: "/reading", key: "E" },
   { label: "Projects", path: "/projects", key: "P" },
   { label: "Work", path: "/work", key: "W" },
+  { label: "Talks", path: "/talks", key: "T" },
   { label: "Resume", path: "/resume", key: "R" },
 ];
 
-function NavItems() {
-  const location = useLocation();
+function isActivePath(pathname: string, path: string) {
+  return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
+}
 
-  const handleKeyClick = () => {
-    playNavigationKeySound();
-  };
+function NavItems({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+  const { pathname } = useLocation();
 
   return (
     <>
       {navItems.map((item) => {
-        const isActive = location.pathname === item.path;
+        const isActive = isActivePath(pathname, item.path);
         return (
           <Link
             key={item.path}
             to={item.path}
-            onClick={handleKeyClick}
+            onClick={() => {
+              playNavigationKeySound();
+              onNavigate?.();
+            }}
+            aria-current={isActive ? "page" : undefined}
+            aria-keyshortcuts={item.key}
             className={cn(
-              "key group px-2.5",
+              "key group",
+              className,
               isActive && "active !bg-primary !text-primary-foreground"
             )}
           >
-            <span className={cn(
-              "text-xs mr-1 opacity-50 group-hover:opacity-100 transition-opacity font-mono",
-              isActive ? "text-primary-foreground/70" : "text-muted-foreground"
-            )}>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "text-xs mr-1 font-mono transition-opacity",
+                isActive
+                  ? "text-primary-foreground opacity-70"
+                  : "text-muted-foreground opacity-50 group-hover:opacity-100"
+              )}
+            >
               {item.key}
             </span>
-            <span className="text-sm">{item.label}</span>
+            <span>{item.label}</span>
           </Link>
         );
       })}
@@ -54,74 +66,58 @@ function NavItems() {
 }
 
 export function Navigation() {
-  const location = useLocation();
-  const isMobile = useIsMobile();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleKeyClick = () => {
-    playNavigationKeySound();
-  };
+  // Pressing a tab's letter opens it
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!isPlainKeyPress(e)) return;
+      const item = navItems.find((i) => i.key === e.key.toUpperCase());
+      if (!item || item.path === pathname) return;
+      playNavigationKeySound();
+      navigate(item.path);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate, pathname]);
 
   return (
-    <nav className="w-full border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-50">
+    <nav
+      aria-label="Main"
+      className="w-full border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-50"
+    >
       <div className="container py-4">
         <div className="flex items-center justify-between gap-4">
-          <Link 
-            to="/" 
-            onClick={handleKeyClick}
+          <Link
+            to="/"
+            onClick={() => playNavigationKeySound()}
             className="font-mono text-lg font-semibold tracking-tight text-foreground hover:text-primary transition-colors whitespace-nowrap"
           >
             Pavithra Rajan
           </Link>
 
-          {/* Desktop Navigation: theme toggle rides the key row so it wraps with it */}
-          <div className="hidden md:flex flex-wrap items-center justify-end gap-1.5">
-            <NavItems />
+          <div className="flex items-center gap-1">
+            {/* All nine keys only fit on one row from lg up; below that they live in the menu */}
+            <div className="hidden lg:flex items-center gap-1">
+              <NavItems className="px-2" />
+            </div>
             <ThemeToggle />
-          </div>
-
-          {/* Mobile Menu */}
-          {isMobile && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <div className="flex items-center gap-2">
-                <ThemeToggle />
-                <SheetTrigger asChild>
-                  <button className="p-2 hover:bg-accent rounded-md">
-                    <Menu className="w-5 h-5" />
-                  </button>
-                </SheetTrigger>
-              </div>
-              <SheetContent side="right" className="w-64">
+              <SheetTrigger asChild>
+                <button aria-label="Open menu" className="lg:hidden p-2 hover:bg-accent rounded-md">
+                  <Menu className="w-5 h-5" />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64 overflow-y-auto" aria-describedby={undefined}>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
                 <div className="flex flex-col gap-4 mt-8">
-                  {navItems.map((item) => {
-                    const isActive = location.pathname === item.path;
-                    return (
-                      <Link
-                        key={item.path}
-                        to={item.path}
-                        onClick={() => {
-                          handleKeyClick();
-                          setIsOpen(false);
-                        }}
-                        className={cn(
-                          "key group text-base py-2",
-                          isActive && "active !bg-primary !text-primary-foreground px-2 rounded"
-                        )}
-                      >
-                        <span className={cn(
-                          "text-xs mr-1.5 opacity-50 group-hover:opacity-100 transition-opacity font-mono",
-                          isActive ? "text-primary-foreground/70" : "text-muted-foreground"
-                        )}>
-                          {item.key}
-                        </span>
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
+                  <NavItems className="text-base" onNavigate={() => setIsOpen(false)} />
                 </div>
               </SheetContent>
             </Sheet>
-          )}
+          </div>
         </div>
       </div>
     </nav>

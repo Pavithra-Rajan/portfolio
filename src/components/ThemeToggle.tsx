@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { isPlainKeyPress } from "@/lib/shortcuts";
 import { playNavigationKeySound } from "./TypewriterText";
 
 export function ThemeToggle() {
@@ -13,22 +14,33 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("dark", shouldBeDark);
   }, []);
 
-  const toggle = () => {
+  const toggle = useCallback(() => {
     playNavigationKeySound();
     const newValue = !isDark;
     setIsDark(newValue);
     document.documentElement.classList.toggle("dark", newValue);
     localStorage.setItem("theme", newValue ? "dark" : "light");
-  };
+  }, [isDark]);
+
+  const shortcut = isDark ? "L" : "D";
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (isPlainKeyPress(e) && e.key.toUpperCase() === shortcut) toggle();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shortcut, toggle]);
 
   return (
     <button
       onClick={toggle}
-      className="key group px-2.5"
+      className="key group px-2"
+      aria-keyshortcuts={shortcut}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       <span className="text-xs mr-1.5 opacity-50 group-hover:opacity-100 transition-opacity font-mono text-muted-foreground">
-        {isDark ? "L" : "D"}
+        {shortcut}
       </span>
       {isDark ? (
         <Sun className="h-4 w-4" />
