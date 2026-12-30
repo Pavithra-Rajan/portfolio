@@ -2,6 +2,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import buildherPanel from "@/assets/doors/buildher-panel.jpeg";
 import ieeeCassPoster from "@/assets/talks/ieee-cass-2024.jpg";
+import opensearchSlides from "@/assets/talks/opensearch-slides.jpg";
+import emrSlides from "@/assets/talks/emr-slides.jpg";
 
 // Everything worth keeping lives here, not behind a link: if an event page
 // disappears, the entry still makes sense and only its link needs removing.
@@ -14,6 +16,7 @@ interface Entry {
   details?: string; // time and place, shown only while upcoming
   description?: string;
   image?: { src: string; alt: string };
+  slides?: { label: string; href: string; preview: string }[]; // preview: first slide
   links?: { label: string; href: string }[]; // "/..." for pages on this site
 }
 
@@ -72,15 +75,17 @@ const teaching: Entry[] = [
     title: "CS-GY 9223: Cloud Computing and Big Data Systems",
     venue: "New York University, graduate course",
     description:
-      "Live demos on the setup and infrastructure details of Amazon OpenSearch Service, Amazon EMR, and Amazon Lex.",
-    links: [
+      "Live demos on setup and infrastructure details of Amazon OpenSearch Service, Amazon EMR, and Amazon Lex.",
+    slides: [
       {
         label: "OpenSearch slides",
         href: "https://docs.google.com/presentation/d/1XVdl2Ll1t0dB99gtOz2tSbLcFU1kwepx/edit?usp=sharing&rtpof=true&sd=true",
+        preview: opensearchSlides,
       },
       {
         label: "EMR slides",
         href: "https://drive.google.com/file/d/1bVG1wJl5VWpinxhqxt5VS8ingb56zkYI/view?usp=sharing",
+        preview: emrSlides,
       },
     ],
   },
@@ -143,6 +148,29 @@ function EntryList({ entries }: { entries: Entry[] }) {
               loading="lazy"
               className="mt-4 w-full max-w-xs rounded-sm border border-border"
             />
+          )}
+          {entry.slides && (
+            <div className="grid sm:grid-cols-2 gap-6 mt-4">
+              {entry.slides.map((deck) => (
+                <a
+                  key={deck.href}
+                  href={deck.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                >
+                  <img
+                    src={deck.preview}
+                    alt=""
+                    loading="lazy"
+                    className="w-full aspect-video object-cover rounded-sm border border-border group-hover:border-foreground transition-colors"
+                  />
+                  <span className="mt-2 inline-block text-sm font-mono underline underline-offset-4 group-hover:text-primary">
+                    {deck.label}
+                  </span>
+                </a>
+              ))}
+            </div>
           )}
           {entry.links && (
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-3">
